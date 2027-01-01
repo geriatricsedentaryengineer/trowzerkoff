@@ -1,0 +1,19 @@
+## Training and evaluation
+
+The archived [Kaggle notebook](experiments/Trowzerkoff_v10_Dettato.ipynb) builds the bank and adapts Dettato. Training is optional for Pages. Attach [Alec LeDoux’s recordings](https://www.kaggle.com/datasets/alecledoux/fart-recordings-dataset) and [MusicNet](https://www.kaggle.com/datasets/imsparsh/musicnet-dataset), enable Internet and two T4s, then run all cells. No previous Studio archive is required.
+
+**Bank construction.** The recorded run used seed 508 and a candidate pool limit of 1,152. It produced 470 rows of up to 9,600 samples from 109 recordings. [Build metadata](experiments/build.json) includes the source NumPy bank digest. With NumPy installed, run `python experiments/export_bank.py PATH_TO_BANK_DIRECTORY` on a directory containing bank.npy, instruments.json and tuning.json. The exporter strips padding, quantizes the PCM and calculates ranking features and eight audition pads. It overwrites both browser bank files. To use a new compatible projection, replace `docs/assets/dettato_selected.safetensors`. Replace the two tuned MIDI files separately to refresh the demos.
+
+**Training design.** The [split](experiments/split.json) contains ten piano and ten ensemble recordings. Each family contributed eight train and two validation recordings. Up to 80 seconds per recording were divided into 8-second windows. Excerpts with fewer than four annotated attacks were skipped. The two T4s evaluated opposite perturbations of the projection on the same mini-batch, two clips per family. Eight rounds of eight paired updates used initial radius 0.055 and learning rate 0.025. The backbone stayed frozen. This was supervised, gradient-free calibration of a six-output head. The recording bank required no captions.
+
+**Scoring.** Ignore starts within 150 ms of excerpt edges. Match each reference to the closest unused prediction of identical pitch within ±50 ms. Onset F1 is `2 × matches / (reference count + prediction count)`. Joint onset-and-offset F1 additionally requires release error within the larger of 50 ms and 20% of reference duration. Average per excerpt within each family. The selection score is `0.35 × (piano onset + ensemble onset) + 0.15 × (piano joint + ensemble joint)`. The update objective adds a small confidence term. Checkpoint selection uses the plain score.
+
+### MusicNet validation results
+
+| Metric | Frozen | Round 5, selected | Round 8 |
+| --- | ---: | ---: | ---: |
+| Piano onset F1 | 61.34% | 61.53% | 61.54% |
+| Piano joint F1 | 18.57% | 20.30% | 19.87% |
+| Ensemble onset F1 | 55.87% | 55.86% | 55.85% |
+| Ensemble joint F1 | 41.29% | 41.87% | 41.74% |
+| Weighted score | 50.00% | **50.41%** | 50.33% |
