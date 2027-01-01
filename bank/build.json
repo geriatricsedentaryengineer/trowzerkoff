@@ -1,0 +1,13 @@
+{
+  "seed": 508,
+  "pool_limit": 1152,
+  "skip_ids": [],
+  "verified_rows": 470,
+  "sources": 109,
+  "sample_rate": 24000,
+  "shape": [
+    470,
+    9600
+  ],
+  "sha256": "f2334e5f7c893238abc2245c90501301690d341eda61da9dadef1c52980796f0"
+}

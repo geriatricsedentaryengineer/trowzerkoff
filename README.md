@@ -4,23 +4,33 @@ A browser orchestra with 470 clips, 109 source recordings and exactly one kind o
 
 **Try this first.** Play the 30-second Mozart demo on Balanced. Switch to Big band, click Render track and listen again. You’ll hear what the extra 194 notes do to the melody. Reset restores Balanced, wet preference **1.10**, tempo **100%** and mastering **off**. Render again to hear the reset.
 
+## Run Trowzerkoff
+
+[Open the player](https://geriatricsedentaryengineer.github.io/trowzerkoff/) · [Repository](https://github.com/geriatricsedentaryengineer/trowzerkoff) · [Local Python instructions](LOCAL.md)
+
+This repository contains two ways to run the same instrument. GitHub Pages serves the browser player. The local Python app provides a separate server and uses PyTorch for WAV transcription.
+
+| Location | Purpose |
+| --- | --- |
+| `index.html` | For root deployments, forwards the visitor to `./docs/`. |
+| `docs/index.html`, `docs/app.js`, `docs/worker.js` | Standalone browser player and Web Worker |
+| `docs/assets/` | Browser bank in PCM and JSON, demo MIDI files, Lite model and V10 head |
+| `starter.py`, `start.py` | Equivalent local launchers. Use `python starter.py` with Python 3.11 or 3.12. |
+| `app.py`, `engine.py`, `detector.py`, `midi.py` | Local HTTP server, renderer, transcriber and MIDI reader |
+| `bank/`, `models/` | Local NumPy bank, metadata, tuning and trained projection |
+| `examples/` | Local WAV previews, MIDI scores, credits and validation results |
+| `web/` | Local interface that connects to app.py. Launch through the Python server. |
+| `experiments/`, `tests/` | Kaggle notebook, results, conversion utilities and checks |
+
 ## Publish on GitHub Pages
 
-The repository lives at `https://github.com/<username>/trowzerkoff`. The public player lives at `https://<username>.github.io/trowzerkoff/`. Replace `<username>` with your account or organization name.
+1. For an existing checkout, merge the archive contents into the repository root. Keep your existing LICENSE and review changes before committing. Avoid nesting the project in another folder. Check redistribution terms for the [recordings](docs/credits.html) before uploading bank files.
+2. Open [Settings → Pages](https://github.com/geriatricsedentaryengineer/trowzerkoff/settings/pages). Select **Deploy from a branch**, **main**, **/docs** and **Save**. This publishes only the browser folder. The public URL ends with `/trowzerkoff/`.
+3. Wait for **pages build and deployment** in [Actions](https://github.com/geriatricsedentaryengineer/trowzerkoff/actions) to succeed. Open **Visit site**. Für Elise should show 139 notes and Mozart 272 on Balanced.
 
-1. Check permission to redistribute the recordings before publishing. The PCM bank will be publicly downloadable. See [credits](docs/credits.html).
-2. Create an empty repository named **trowzerkoff**. Extract the archive. Put its contents at the repository root, with `README.md` beside `docs/`. Include the hidden `.github/` and `docs/.nojekyll` files. For a fresh repository, run these commands from the extracted directory after replacing YOUR_USERNAME.
+If the root gives a 404 while [the nested player](https://geriatricsedentaryengineer.github.io/trowzerkoff/docs/) plays, Pages is serving the repository root. Switching to **/docs** is sufficient with the existing site files. Alternatively keep **/(root)** and add the supplied root index.html alongside README.md. It redirects visitors to the nested player. Preserve the actual player in docs/index.html. When publishing **/docs**, use the shorter URL without the extra docs segment.
 
-   ```sh
-   git init -b main
-   git add .
-   git commit -m "Publish Trowzerkoff browser orchestra"
-   git remote add origin https://github.com/YOUR_USERNAME/trowzerkoff.git
-   git push -u origin main
-   ```
-
-3. Open **Settings → Pages → Build and deployment**. Choose **Deploy from a branch**, **main**, **/docs**, then **Save**. [GitHub Pages instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-4. When the Pages deployment finishes, use **Visit site**. The opening track should show **139 notes**. Check **Actions → Trowzerkoff checks** for the separate test run.
+[Publishing source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 No build step, Python service, GPU, API key or GitHub secret is needed to serve the site. All local URLs are relative. Keep the assets under `docs/assets/`. GitHub Pages serves the files, and each visitor’s device does the work.
 

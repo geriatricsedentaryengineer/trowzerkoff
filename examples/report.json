@@ -1,0 +1,34 @@
+{
+  "model": "kobimusic/dettato",
+  "rev": "a0d1e354d282c4ed458b83b287065587979b053e",
+  "base_sha256": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5",
+  "wet": 1.4,
+  "post": true,
+  "bank": "f2334e5f7c893238abc2245c90501301690d341eda61da9dadef1c52980796f0",
+  "renders": [
+    {
+      "song": "fur_elise",
+      "version": "original",
+      "detected": 145,
+      "rendered": 144
+    },
+    {
+      "song": "fur_elise",
+      "version": "tuned",
+      "detected": 145,
+      "rendered": 144
+    },
+    {
+      "song": "nachtmusik",
+      "version": "original",
+      "detected": 655,
+      "rendered": 464
+    },
+    {
+      "song": "nachtmusik",
+      "version": "tuned",
+      "detected": 643,
+      "rendered": 466
+    }
+  ]
+}
