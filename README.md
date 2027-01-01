@@ -4,7 +4,7 @@ A fart audio-conditioned model which converts any song into its fart rendition.
 
 ## Training and evaluation
 
-The archived [V10 Kaggle notebook](experiments/Trowzerkoff_v10_Dettato.ipynb) builds the bank and adapts Dettato. Training is optional for Pages. Attach [Alec LeDoux’s recordings](https://www.kaggle.com/datasets/alecledoux/fart-recordings-dataset) and [MusicNet](https://www.kaggle.com/datasets/imsparsh/musicnet-dataset), enable Internet and two T4s, then run all cells. No previous Studio archive is required.
+The archived [Kaggle notebook](experiments/Trowzerkoff_v10_Dettato.ipynb) builds the bank and adapts Dettato. Training is optional for Pages. Attach [Alec LeDoux’s recordings](https://www.kaggle.com/datasets/alecledoux/fart-recordings-dataset) and [MusicNet](https://www.kaggle.com/datasets/imsparsh/musicnet-dataset), enable Internet and two T4s, then run all cells. No previous Studio archive is required.
 
 **Bank construction.** The recorded run used seed 508 and a candidate pool limit of 1,152. It produced 470 rows of up to 9,600 samples from 109 recordings. [Build metadata](experiments/build.json) includes the source NumPy bank digest. With NumPy installed, run `python experiments/export_bank.py PATH_TO_BANK_DIRECTORY` on a directory containing bank.npy, instruments.json and tuning.json. The exporter strips padding, quantizes the PCM and calculates ranking features and eight audition pads. It overwrites both browser bank files. To use a new compatible projection, replace `docs/assets/dettato_selected.safetensors`. Replace the two tuned MIDI files separately to refresh the demos.
 
@@ -22,19 +22,6 @@ The archived [V10 Kaggle notebook](experiments/Trowzerkoff_v10_Dettato.ipynb) bu
 | Ensemble joint F1 | 41.29% | 41.87% | 41.74% |
 | Weighted score | 50.00% | **50.41%** | 50.33% |
 
-[Full validation history](experiments/validation.json) shows a modest **+0.41 percentage point** gain. Piano release timing improved most. Ensemble onset F1 slipped slightly. The same four validation recordings were used to choose the checkpoint, so these figures cannot establish generalization to pop, singing or drums. They measure the Python transcription run before the browser arranger. No browser transcription benchmark or controlled listener study has been completed.
-
-### What worked and what didn’t
-
-| Experiment | Observation | Decision |
-| --- | --- | --- |
-| V6 Basic Pitch adaptation | [Selection score](experiments/v6_history.csv) rose from 0.5663 to 0.5670 at epoch 1 and fell to 0.5565 by epoch 5. The metric used frame F1 and differs from V10. | Select checkpoints on validation. Avoid comparing the two scores directly. |
-| V7.1 MuScriptor | Required gated model access. Long sustained repetitions sounded echo-like in listening feedback. | Use public Dettato and trimmed one-shots. |
-| V7.2 vs V7.3 | Full clips preserved more texture but overlapped fast notes. The listener preferred the trimmed version. | Keep short gates and offer independent texture control. |
-| V10 frozen vs tuned | Für Elise stayed at 145 detected and 144 arranged notes. Mozart changed from 655 to 643 detected and 464 to 466 arranged. | Keep round 5. Note counts alone cannot prove improved accuracy. |
-| Browser presets | Balanced reduces rapid repeated keys on Mozart but also drops inner voices. | Offer Solo, Balanced and Big band instead of forcing one density. |
-
-The historical [V10 report](experiments/report.json) used wet 1.4 and post-processing on. Its **arranged** MIDI files are the browser demo **inputs**. The browser applies a second, user-controlled arrangement pass. Current defaults are wet 1.1, tempo 100% and post-processing off.
 
 
 ## Credits and reuse
