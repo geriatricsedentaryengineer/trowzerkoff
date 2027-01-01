@@ -2,7 +2,10 @@
 
 A fart audio-conditioned model which converts any song into its fart rendition.
 
-[Für Elise - dry.wav](https://github.com/user-attachments/files/37068615/Fur.Elise.-.dry.wav)
+
+
+https://github.com/user-attachments/assets/fe0c7505-e24c-4008-8358-8f3f6605cf2a
+
 
 
 ## Credits and reuse
