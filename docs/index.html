@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trowzerkoff — Fart Orchestra</title><link rel="stylesheet" href="./style.css"></head>
+<body><header><nav class="wrap"><div class="logo"><svg width="48" height="39" viewBox="0 0 48 39" fill="#d5fa72" stroke="#211e24" stroke-width="2.6" stroke-linejoin="round"><path d="M11 26C0 24 4 10 12 12C13 0 31 2 31 12C45 5 48 30 33 28Q26 39 19 30Q10 35 11 26Z"/><path d="M17 17v4m10-4v4m-6 2q2 3 4 0" stroke-linecap="round"/></svg>Trowzerkoff</div><span class="badge">FART ORCHESTRA</span><span class="right"><i></i> In your browser</span><button id="help">How it works &nbsp;?</button></nav></header>
+<main class="wrap"><div class="grid"><section>
+<div class="card console">
+<div class="stage"><div class="song"><small id="kind">DEMO 01 &nbsp; / &nbsp; DETTATO</small><h1 id="title">Für Elise</h1><p id="sub">Ludwig van Beethoven</p><div class="chips" id="stats"></div></div>
+<div id="character" title="Click to toot" role="button" tabindex="0" aria-label="Play a sample"></div><div id="fly"></div></div>
+<div class="player">
+<div class="row"><div class="seg" id="views"><button class="on" data-mode="wave">Waveform</button><button data-mode="roll">Piano roll</button></div><div id="ab" class="seg"><button id="dry" class="on">Dry</button><button id="mix" disabled>Master</button></div></div>
+<canvas id="wave" height="210" role="slider" tabindex="0" aria-label="Seek through audio" aria-valuemin="0" aria-valuemax="100"></canvas>
+<div class="row mono" id="times"><span id="clock">0:00</span><span id="meter">♪</span><span id="total">0:30</span></div>
+<div class="row transport"><button id="rewind" title="Return to start" aria-label="Return to start">⏮</button><button id="play" title="Play / pause (space)" aria-label="Play or pause">▶</button><button id="loop" aria-pressed="false" title="Repeat song" aria-label="Repeat">↻</button>
+<div class="downloads"><a id="download" download>↓ &nbsp; WAV</a><a id="midi" download>↓ &nbsp; MIDI</a><a id="log" download title="Settings and sample log">JSON</a></div></div></div></div>
+<div class="card source"><div class="row"><h2>Pick a track</h2><small>WAV + MIDI</small></div>
+<label id="drop" tabindex="0"><input hidden type="file" id="file" disabled accept=".wav,.mid,.midi"><b>↑</b><div><strong id="filelabel">Drop your song or browse</strong><p>Up to 10 minutes · 160 MB</p></div></label>
+<div id="wavmode" hidden><label for="engine">WAV transcription</label> <select id="engine"><option value="dettato">Dettato · V10 head</option><option value="lite">Lite · small local model</option></select><p id="engineInfo"></p></div>
+<div class="row demos"><button class="on" data-demo="fur_elise"><span>01</span> Für Elise</button><button data-demo="nachtmusik"><span>02</span> Eine kleine Nachtmusik</button></div>
+</div>
+</section>
+<aside class="card rack"><div class="row"><h2>Mix desk</h2><button id="reset">↺ &nbsp; Reset</button></div>
+<div id="presets" class="row"><button data-preset="solo">Solo</button><button data-preset="balanced" class="on">Balanced</button><button data-preset="party">Big band</button></div>
+<div class="tabs"><button data-tab="notes" class="on">Notes</button><button data-tab="sound">Farts</button><button data-tab="master">Master</button></div>
+<div class="pane" id="notes"><div id="noteSettings"></div><label class="row check">Reduce octave doubles<input type="checkbox" id="octaves" checked></label>
+<details><summary>Timing &amp; dynamics</summary><div id="timing"></div></details></div>
+<div class="pane" id="sound" hidden><div id="tone"></div>
+<h3>Audition the bubbling layer</h3><p>Tap a pad to hear and pin a clip. Choose Auto to rotate.</p><div id="pads"></div><div class="row"><button id="auto" class="on">Auto</button><button id="shuffle">⚄ &nbsp; Shuffle</button></div></div>
+<div class="pane" id="master" hidden><label class="row check">Post-processing<input type="checkbox" id="post"></label><div id="bus" hidden></div><p>High-pass filter, gentle mid cut, EQ, compression and peak limiting. No reverb or additional sounds.</p></div>
+<div class="action"><div role="status" id="message">Loading your sample bank…</div><button id="render" disabled>✦ &nbsp; Render track</button></div>
+</aside></div><footer class="row"><span>Trowzerkoff &nbsp; / &nbsp; 12.0</span><span>470 clips &nbsp; · &nbsp; Dettato &nbsp; · &nbsp; 24 kHz mono</span> · <a href="./credits.html" target="_blank" rel="noopener">Credits</a></footer></main>
+<dialog id="guide"><button id="close" aria-label="Close">×</button><h2>Play the orchestra</h2><p>Pick a demo or add a WAV or MIDI. WAV analysis uses Dettato in your browser. Its first run downloads about 82 MB of weights plus the runtime. Switch to Lite for a smaller local pitch model. Your audio stays on this device.</p><p><b>Notes</b> sets how many voices play. Raise the repeat guard for less chatter. Lower it for fast repeated piano notes. Strength is MIDI velocity or Dettato confidence.</p><p><b>Farts</b> favors bubbly recordings and controls the texture layered on each chord. Pin one of eight clips or shuffle the palette.</p><p><b>Master</b> adjusts the final mix. Render after changing controls. Switch Dry / Master to hear the effect at the same playback position. WAV saves the active version. MIDI saves the filtered score.</p><p>Space plays or pauses. Click the wave to seek. Click the conductor for a surprise.</p></dialog>
+<script src="./app.js"></script></body></html>

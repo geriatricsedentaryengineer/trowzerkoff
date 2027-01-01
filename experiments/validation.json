@@ -1,0 +1,113 @@
+{
+  "history": [
+    {
+      "epoch": 0,
+      "piano_onset": 0.6134266251209612,
+      "piano_offset": 0.18569249610961377,
+      "piano_confidence": 0.5155820529879213,
+      "ensemble_onset": 0.5587140160942928,
+      "ensemble_offset": 0.41292361073217443,
+      "ensemble_confidence": 0.4198374676167654,
+      "score": 0.5000416404516072,
+      "objective": 0.498425046444144
+    },
+    {
+      "epoch": 1,
+      "max_change": 0.05458451062440872,
+      "piano_onset": 0.61276849292937,
+      "piano_offset": 0.18797395755004503,
+      "piano_confidence": 0.5312403441529536,
+      "ensemble_onset": 0.5578954076285546,
+      "ensemble_offset": 0.41583271725489307,
+      "ensemble_confidence": 0.43662960087414115,
+      "score": 0.5003033664160143,
+      "objective": 0.4994849467208909
+    },
+    {
+      "epoch": 2,
+      "max_change": 0.08265028893947601,
+      "piano_onset": 0.6139853928293121,
+      "piano_offset": 0.19242889649656691,
+      "piano_confidence": 0.5390644496559054,
+      "ensemble_onset": 0.5578075863143975,
+      "ensemble_offset": 0.41513201890925033,
+      "ensemble_confidence": 0.4446628685133889,
+      "score": 0.5012616800111709,
+      "objective": 0.5007917789648447
+    },
+    {
+      "epoch": 3,
+      "max_change": 0.1122247725725174,
+      "piano_onset": 0.6137424289206411,
+      "piano_offset": 0.197261981498051,
+      "piano_confidence": 0.5365000281500464,
+      "ensemble_onset": 0.5586103727988749,
+      "ensemble_offset": 0.4166807544987724,
+      "ensemble_confidence": 0.4418642224257674,
+      "score": 0.5024148910013541,
+      "objective": 0.5017532527156816
+    },
+    {
+      "epoch": 4,
+      "max_change": 0.10479551553726196,
+      "piano_onset": 0.6129118330714395,
+      "piano_offset": 0.20010552159751382,
+      "piano_confidence": 0.5402799594683265,
+      "ensemble_onset": 0.5586504992737484,
+      "ensemble_offset": 0.4185776171355743,
+      "ensemble_confidence": 0.4475152775741581,
+      "score": 0.5028492871307789,
+      "objective": 0.502401703700302
+    },
+    {
+      "epoch": 5,
+      "max_change": 0.11073743551969528,
+      "piano_onset": 0.615329556199456,
+      "piano_offset": 0.2030498015731467,
+      "piano_confidence": 0.5417288243725719,
+      "ensemble_onset": 0.5585842928149376,
+      "ensemble_offset": 0.4187163184657443,
+      "ensemble_confidence": 0.44670399757915114,
+      "score": 0.5041347651608714,
+      "objective": 0.5036388474516209
+    },
+    {
+      "epoch": 6,
+      "max_change": 0.11418107897043228,
+      "piano_onset": 0.6145914923143084,
+      "piano_offset": 0.19876994755562188,
+      "piano_confidence": 0.5431689955735874,
+      "ensemble_onset": 0.558617885780687,
+      "ensemble_offset": 0.4183835796716847,
+      "ensemble_confidence": 0.4496168409194432,
+      "score": 0.5031963114173443,
+      "objective": 0.5028561417588029
+    },
+    {
+      "epoch": 7,
+      "max_change": 0.11622664332389832,
+      "piano_onset": 0.6156816688755123,
+      "piano_offset": 0.19982493609711866,
+      "piano_confidence": 0.5419603975195664,
+      "ensemble_onset": 0.5590650620457068,
+      "ensemble_offset": 0.4182355492349751,
+      "ensemble_confidence": 0.4473990995116351,
+      "score": 0.5038704286222407,
+      "objective": 0.5034108946169087
+    },
+    {
+      "epoch": 8,
+      "max_change": 0.1323844939470291,
+      "piano_onset": 0.6154405867930676,
+      "piano_offset": 0.19869171492993226,
+      "piano_confidence": 0.5451105984336729,
+      "ensemble_onset": 0.558495968224559,
+      "ensemble_offset": 0.4174115089175032,
+      "ensemble_confidence": 0.4521590997477782,
+      "score": 0.5032932778332846,
+      "objective": 0.5030603563961566
+    }
+  ],
+  "selected_epoch": 5,
+  "tuned_epoch": 5
+}

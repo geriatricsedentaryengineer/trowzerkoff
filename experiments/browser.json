@@ -1,0 +1,56 @@
+[
+  {
+    "name": "fur_elise",
+    "preset": "Balanced",
+    "input": 144,
+    "notes": 139,
+    "max": 3,
+    "rapid": 0,
+    "peak": -1.06
+  },
+  {
+    "name": "fur_elise",
+    "preset": "Solo",
+    "input": 144,
+    "notes": 131,
+    "max": 1,
+    "rapid": 0,
+    "peak": -1.06
+  },
+  {
+    "name": "fur_elise",
+    "preset": "BigBand",
+    "input": 144,
+    "notes": 144,
+    "max": 3,
+    "rapid": 0,
+    "peak": -1.06
+  },
+  {
+    "name": "nachtmusik",
+    "preset": "Balanced",
+    "input": 466,
+    "notes": 272,
+    "max": 3,
+    "rapid": 0,
+    "peak": -1.06
+  },
+  {
+    "name": "nachtmusik",
+    "preset": "Solo",
+    "input": 466,
+    "notes": 144,
+    "max": 1,
+    "rapid": 0,
+    "peak": -1.06
+  },
+  {
+    "name": "nachtmusik",
+    "preset": "BigBand",
+    "input": 466,
+    "notes": 466,
+    "max": 7,
+    "rapid": 18,
+    "peak": -1.06
+  }
+]

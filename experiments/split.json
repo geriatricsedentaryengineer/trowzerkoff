@@ -1,0 +1,122 @@
+[
+  {
+    "id": "2346",
+    "family": "piano",
+    "split": "valid",
+    "windows": 10
+  },
+  {
+    "id": "2594",
+    "family": "piano",
+    "split": "valid",
+    "windows": 10
+  },
+  {
+    "id": "2300",
+    "family": "piano",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2214",
+    "family": "piano",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2322",
+    "family": "piano",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2325",
+    "family": "piano",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2225",
+    "family": "piano",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2581",
+    "family": "piano",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2590",
+    "family": "piano",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2200",
+    "family": "piano",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2242",
+    "family": "ensemble",
+    "split": "valid",
+    "windows": 10
+  },
+  {
+    "id": "2483",
+    "family": "ensemble",
+    "split": "valid",
+    "windows": 10
+  },
+  {
+    "id": "1818",
+    "family": "ensemble",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2140",
+    "family": "ensemble",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2169",
+    "family": "ensemble",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2131",
+    "family": "ensemble",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "1739",
+    "family": "ensemble",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2241",
+    "family": "ensemble",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "1817",
+    "family": "ensemble",
+    "split": "train",
+    "windows": 10
+  },
+  {
+    "id": "2626",
+    "family": "ensemble",
+    "split": "train",
+    "windows": 10
+  }
+]
